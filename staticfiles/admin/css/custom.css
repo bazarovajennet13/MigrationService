@@ -1,0 +1,71 @@
+/* Адаптивная админка Django */
+
+/* Для экранов уже 1200px и меньше */
+@media (max-width: 1200px) {
+    /* Уменьшаем отступы в основном контейнере */
+    #container {
+        padding: 0 10px !important;
+    }
+    /* Боковая панель (если используется) — делаем компактнее */
+    .sidebar, .content {
+        margin: 0 !important;
+    }
+    /* Таблицы — разрешаем горизонтальную прокрутку */
+    .results {
+        overflow-x: auto;
+    }
+    table {
+        min-width: 600px;
+    }
+}
+
+/* Для планшетов и телефонов (до 768px) */
+@media (max-width: 768px) {
+    /* Шрифты чуть мельче */
+    body, input, select, textarea, button, .button {
+        font-size: 14px !important;
+    }
+    /* Шапка: уменьшаем логотип и название */
+    #branding h1 {
+        font-size: 1.2rem !important;
+    }
+    /* Кнопки действий — в столбик */
+    .submit-row {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+    .submit-row input, .submit-row a {
+        width: 100%;
+        text-align: center;
+    }
+    /* Фильтры (правый сайдбар) — переносим вниз */
+    #changelist-filter {
+        position: static;
+        width: 100%;
+        margin-top: 20px;
+    }
+    /* Основная форма редактирования */
+    .form-row {
+        flex-direction: column !important;
+    }
+    .aligned label {
+        width: 100% !important;
+        margin-bottom: 5px;
+    }
+    /* Скрываем лишние колонки в списке объектов, если нужно */
+    .results th, .results td {
+        padding: 5px !important;
+    }
+}
+
+/* Для очень узких экранов (до 480px) */
+@media (max-width: 480px) {
+    /* Убираем лишние иконки и отступы */
+    .object-tools li {
+        display: block;
+        margin: 5px 0;
+    }
+    /* Скрываем колонку с датой в списке (пример) */
+    /* .field-created_at, .field-updated_at { display: none; } */
+}

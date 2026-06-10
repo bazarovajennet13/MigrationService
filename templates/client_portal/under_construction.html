@@ -1,0 +1,20 @@
+{% extends 'client_portal/base_client.html' %}
+
+{% block title %}В разработке{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <div class="card shadow-sm">
+                <div class="card-body p-5">
+                    <i class="bi bi-tools display-1 text-warning"></i>
+                    <h1 class="mt-3">Функция в разработке</h1>
+                    <p class="lead">Сервис «{{ service }}» временно недоступен. Скоро мы его добавим!</p>
+                    <a href="{% url 'client_portal:home' %}" class="btn btn-primary mt-3">Вернуться на главную</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

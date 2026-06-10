@@ -1,0 +1,33 @@
+{% extends 'client_portal/auth_base.html' %}
+
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+<div class="login-header text-center mb-4">
+    <i class="bi bi-box-arrow-in-right" style="font-size: 48px; color: #667eea;"></i>
+    <h2 class="mt-2">Добро пожаловать</h2>
+    <p class="text-muted">Войдите в свой аккаунт</p>
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label for="username" class="form-label">Имя пользователя (телефон)</label>
+        <input type="text" name="username" id="username" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label for="password" class="form-label">Пароль</label>
+        <input type="password" name="password" id="password" class="form-control" required>
+    </div>
+    {% if form.errors %}
+        <div class="alert alert-danger small">Неверное имя пользователя или пароль.</div>
+    {% endif %}
+    <button type="submit" class="btn btn-primary w-100 py-2 rounded-pill" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
+        <i class="bi bi-key"></i> Войти
+    </button>
+</form>
+
+<div class="text-center mt-4">
+    <p>Нет аккаунта? <a href="{% url 'client_portal:register' %}" class="text-decoration-none">Зарегистрироваться</a></p>
+</div>
+{% endblock %}

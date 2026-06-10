@@ -1,0 +1,44 @@
+{% extends 'staff/base.html' %}
+
+{% block title %}Заявки{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Заявки</h1>
+    <a href="{% url 'staff_application_create' %}" class="btn btn-primary">+ Создать заявку</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Клиент</th>
+                <th>Тип услуги</th>
+                <th>Статус</th>
+                <th>Сумма</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+            <tr>
+                <td>{{ app.id }}</td>
+                <td>{{ app.client.get_full_name }}</td>
+                <td>{{ app.get_service_type_display }}</td>
+                <td>{{ app.get_status_display }}</td>
+                <td>{{ app.amount|floatformat:2 }}</td>
+                <td>
+                    <a href="{% url 'staff_application_edit' app.id %}" class="btn btn-sm btn-warning">Изменить</a>
+                    <a href="{% url 'staff_application_delete' app.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Удалить заявку?')">Удалить</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center">Нет заявок</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

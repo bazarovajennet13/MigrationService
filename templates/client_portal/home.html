@@ -1,0 +1,206 @@
+{% extends 'client_portal/base_client.html' %}
+
+{% block title %}Миграционный центр{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Важное уведомление -->
+    <div class="alert alert-danger border-0 rounded-4 shadow-sm mb-4" role="alert">
+        <div class="d-flex align-items-center">
+            <div class="flex-shrink-0">
+                <i class="bi bi-exclamation-triangle-fill fs-1"></i>
+            </div>
+            <div class="flex-grow-1 ms-3">
+                <h4 class="alert-heading">Установите приложение «Амина»</h4>
+                <p class="mb-0">Внимание! С 1 сентября 2025 года на территории Москвы и Московской области введен новый режим учета местонахождения иностранных граждан при помощи приложения «Амина».</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Электронные сервисы -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h3 class="mb-3">Электронные сервисы</h3>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-3">
+    <div class="card service-card h-100 border-0 shadow-sm rounded-4 text-center p-3">
+        <i class="bi bi-credit-card fs-1 text-primary"></i>
+        <h5 class="mt-2">Оплатить патент</h5>
+        <p class="card-text small">Оплата патента онлайн</p>
+        <a href="{% url 'client_portal:pay_patent' %}" class="btn btn-outline-primary rounded-pill w-100">Перейти</a>
+    </div>
+</div>
+        <div class="col-md-6 col-lg-4 mb-3">
+            <div class="card service-card h-100 border-0 shadow-sm rounded-4 text-center p-3">
+                <i class="bi bi-search fs-1 text-primary"></i>
+                <h5 class="mt-2">Узнать статус заявления</h5>
+                <p class="card-text small">Проверка готовности патента/ВНЖ</p>
+                <a href="{% url 'client_portal:check_status' %}" class="btn btn-outline-primary rounded-pill w-100">Перейти</a>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-3">
+            <div class="card service-card h-100 border-0 shadow-sm rounded-4 text-center p-3">
+                <i class="bi bi-person-badge fs-1 text-primary"></i>
+                <h5 class="mt-2">Узнать свой ИНН</h5>
+                <p class="card-text small">Получить ИНН онлайн</p>
+                <a href="{% url 'client_portal:get_inn' %}" class="btn btn-outline-primary rounded-pill w-100">Перейти</a>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-3">
+            <div class="card service-card h-100 border-0 shadow-sm rounded-4 text-center p-3">
+                <i class="bi bi-receipt fs-1 text-primary"></i>
+                <h5 class="mt-2">Сформировать квитанцию</h5>
+                <p class="card-text small">Квитанция на оплату патента</p>
+                <a href="{% url 'client_portal:receipt' %}" class="btn btn-outline-primary rounded-pill w-100">Перейти</a>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-3">
+            <div class="card service-card h-100 border-0 shadow-sm rounded-4 text-center p-3">
+                <i class="bi bi-calendar-check fs-1 text-primary"></i>
+                <h5 class="mt-2">Предварительная запись</h5>
+                <p class="card-text small">Запись на подачу документов</p>
+                <a href="{% url 'client_portal:appointment' %}" class="btn btn-outline-primary rounded-pill w-100">Перейти</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основные услуги (ссылки на страницы услуг) -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h3 class="mb-3">Основные услуги</h3>
+        </div>
+        <div class="col-sm-6 col-lg-3 mb-3">
+            <a href="{% url 'client_portal:service_detail' 'work_permit' %}" class="text-decoration-none">
+                <div class="card h-100 border-0 shadow-sm rounded-4 text-center p-3">
+                    <i class="bi bi-file-earmark-text fs-1 text-primary"></i>
+                    <h5 class="mt-2">Получить или переоформить патент</h5>
+                </div>
+            </a>
+        </div>
+        <div class="col-sm-6 col-lg-3 mb-3">
+            <a href="{% url 'client_portal:service_detail' 'fingerprinting' %}" class="text-decoration-none">
+                <div class="card h-100 border-0 shadow-sm rounded-4 text-center p-3">
+                    <i class="bi bi-fingerprint fs-1 text-primary"></i>
+                    <h5 class="mt-2">Дактилоскопия и медосмотр</h5>
+                </div>
+            </a>
+        </div>
+        <div class="col-sm-6 col-lg-3 mb-3">
+            <a href="{% url 'client_portal:service_detail' 'vnzh' %}" class="text-decoration-none">
+                <div class="card h-100 border-0 shadow-sm rounded-4 text-center p-3">
+                    <i class="bi bi-house-door fs-1 text-primary"></i>
+                    <h5 class="mt-2">РВП / ВНЖ</h5>
+                </div>
+            </a>
+        </div>
+        <div class="col-sm-6 col-lg-3 mb-3">
+            <a href="{% url 'client_portal:service_detail' 'citizenship' %}" class="text-decoration-none">
+                <div class="card h-100 border-0 shadow-sm rounded-4 text-center p-3">
+                    <i class="bi bi-flag fs-1 text-primary"></i>
+                    <h5 class="mt-2">Гражданство РФ</h5>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Контакты и новости -->
+    <div class="row mb-5">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body">
+                    <h5><i class="bi bi-telephone-fill me-2"></i> Единая справочная служба</h5>
+                    <p class="display-6 fw-bold">+7 (495) 777-77-77</p>
+                    <p>Круглосуточно, без выходных</p>
+                    <hr>
+                    <h5><i class="bi bi-geo-alt-fill me-2"></i> Адрес</h5>
+                    <p>г. Москва, вн. тер. г. муниципальный округ Вороново,<br> ш. Варшавское, км 64-й, д. 1, стр. 47</p>
+                    <p><i class="bi bi-clock-fill me-2"></i> Ежедневно с 8:00 до 20:00</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <!-- Блок с новостями в виде карусели -->
+            <div class="mb-4">
+                <h3 class="mb-3">Актуальные новости</h3>
+                <div id="newsCarousel" class="carousel slide carousel-fade shadow-sm rounded-4" data-bs-ride="carousel">
+                    <div class="carousel-inner rounded-4">
+                        {% for news in news_items %}
+                        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                            <div class="row g-0 bg-white rounded-4 overflow-hidden">
+                                <div class="col-md-5">
+                                    <img src="{{ news.image_url }}" class="img-fluid h-100 w-100 object-fit-cover" alt="{{ news.title }}" style="min-height: 250px;">
+                                </div>
+                                <div class="col-md-7 p-4 d-flex flex-column">
+                                    <div class="mb-2">
+                                        <span class="badge bg-danger me-2">Новость</span>
+                                        <span class="text-muted small">{{ news.publication_date }}</span>
+                                    </div>
+                                    <h4 class="mb-3 fw-bold">{{ news.title }}</h4>
+                                    <p class="text-muted flex-grow-1">{{ news.summary }}</p>
+                                    <a href="{{ news.source_url }}" class="btn btn-outline-primary rounded-pill align-self-start" target="_blank" rel="noopener noreferrer">
+                                        Читать подробнее &rarr;
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#newsCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+                        <span class="visually-hidden">Предыдущая</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#newsCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+                        <span class="visually-hidden">Следующая</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Часто задаваемые вопросы (аккордеон) -->
+<div class="row mb-5">
+    <div class="col-12">
+        <h3 class="mb-3">Часто задаваемые вопросы</h3>
+        <div class="accordion" id="faqAccordion">
+            <div class="accordion-item border-0 shadow-sm rounded-4 mb-2">
+                <h2 class="accordion-header" id="faq1">
+                    <button class="accordion-button rounded-4" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true">
+                        Что такое обязательная дактилоскопическая регистрация и фотографирование?
+                    </button>
+                </h2>
+                <div id="collapse1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Это процедура сбора отпечатков пальцев и фото, обязательная для некоторых категорий иностранных граждан.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item border-0 shadow-sm rounded-4 mb-2">
+                <h2 class="accordion-header" id="faq2">
+                    <button class="accordion-button collapsed rounded-4" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                        Какой срок действия у патента?
+                    </button>
+                </h2>
+                <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Патент выдается на срок от 1 до 12 месяцев, может быть продлен.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item border-0 shadow-sm rounded-4 mb-2">
+                <h2 class="accordion-header" id="faq3">
+                    <button class="accordion-button collapsed rounded-4" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                        На какой срок выдается вид на жительство?
+                    </button>
+                </h2>
+                <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Вид на жительство выдается на 5 лет, может быть продлен.
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a href="#" class="btn btn-link ps-0 mt-2">Все вопросы →</a>
+    </div>
+</div>
+{% endblock %}

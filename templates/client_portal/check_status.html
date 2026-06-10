@@ -1,0 +1,58 @@
+{% extends 'client_portal/base_client.html' %}
+
+{% block title %}Проверка статуса заявки{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Проверка статуса заявки</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="application_id" class="form-label">Номер заявки</label>
+                            <input type="number" name="application_id" id="application_id" class="form-control" placeholder="Введите номер заявки" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Проверить</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if status %}
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Результат проверки</h5>
+                </div>
+                <div class="card-body">
+                    {% if status.error %}
+                        <div class="alert alert-danger">{{ status.error }}</div>
+                    {% else %}
+                        <p><strong>Номер заявки:</strong> {{ status.id }}</p>
+                        <p><strong>Услуга:</strong> {{ status.service }}</p>
+                        <p><strong>Клиент:</strong> {{ status.client_name }}</p>
+                        <p><strong>Статус:</strong> 
+                            <span class="badge 
+                                {% if status.status == 'Новая' %}bg-secondary
+                                {% elif status.status == 'На проверке' %}bg-warning text-dark
+                                {% elif status.status == 'Выполнена' %}bg-success
+                                {% elif status.status == 'Отменена' %}bg-danger
+                                {% else %}bg-info{% endif %}
+                            ">{{ status.status }}</span>
+                        </p>
+                        <p><strong>Дата создания:</strong> {{ status.created_at|date:"d.m.Y H:i" }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'client_portal/base_client.html' %}
+
+{% block title %}{{ service.name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="h4 mb-0">{{ service.name }}</h2>
+                </div>
+                <div class="card-body">
+                    <h5>Описание услуги</h5>
+                    <p>{{ service.description }}</p>
+                    
+                    <h5>Необходимые документы</h5>
+                    <p>{{ service.requirements }}</p>
+                    
+                    <h5>Срок оказания</h5>
+                    <p>{{ service.duration }}</p>
+                    
+                    <h5>Стоимость</h5>
+                    <p class="fs-4 fw-bold">{{ service.cost }} руб.</p>
+                    
+                    <a href="{% url 'client_portal:create_application' %}?service_type={{ service_code }}" class="btn btn-success btn-lg">Подать заявление</a>
+                    <a href="{% url 'client_portal:home' %}" class="btn btn-secondary btn-lg">Назад</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

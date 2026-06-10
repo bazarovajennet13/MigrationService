@@ -1,0 +1,49 @@
+{% extends 'staff/base.html' %}
+
+{% block title %}Дашборд{% endblock %}
+
+{% block content %}
+<h1>Добро пожаловать, {{ request.user.get_full_name|default:request.user.username }}</h1>
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-header">Клиенты</div>
+            <div class="card-body">
+                <h5 class="card-title">{{ total_clients }}</h5>
+                <p class="card-text">Всего клиентов</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-header">Заявки</div>
+            <div class="card-body">
+                <h5 class="card-title">{{ total_applications }}</h5>
+                <p class="card-text">Всего заявок</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-header">Последние заявки</div>
+    <div class="card-body table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr><th>ID</th><th>Клиент</th><th>Услуга</th><th>Статус</th><th>Дата</th></tr>
+            </thead>
+            <tbody>
+                {% for app in recent_applications %}
+                <tr>
+                    <td>{{ app.id }}</td>
+                    <td>{{ app.client.get_full_name }}</td>
+                    <td>{{ app.get_service_type_display }}</td>
+                    <td>{{ app.get_status_display }}</td>
+                    <td>{{ app.created_at|date:"d.m.Y H:i" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

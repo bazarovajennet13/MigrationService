@@ -1,0 +1,26 @@
+/* pdf_styles.css */
+@font-face {
+    font-family: "DejaVuSans";
+    src: url("file:/C:/Users/User/Desktop/Migration_SERVICE/fonts/DejaVuSans.ttf");
+}
+
+body {
+    font-family: "DejaVuSans", sans-serif;
+    font-size: 12pt;
+    color: #333;
+}
+
+.contract-title {
+    font-size: 18pt;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.contract-content {
+    line-height: 1.5;
+}
+
+.signature {
+    margin-top: 50px;
+}

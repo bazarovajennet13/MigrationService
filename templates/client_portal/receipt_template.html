@@ -1,0 +1,23 @@
+{% extends 'client_portal/base_client.html' %}
+{% block title %}Квитанция Сбербанк{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">Квитанция на оплату патента</div>
+        <div class="card-body">
+            <h5>Получатель: УФК по г. Москве (ГУ МВД России)</h5>
+            <p>ИНН: 1234567890, КПП: 123456001</p>
+            <p>Банк получателя: ГУ Банка России по ЦФО//УФК по г. Москве, г. Москва</p>
+            <p>БИК: 044525000, Счет: 40102810045370000002</p>
+            <hr>
+            <p><strong>Плательщик:</strong> {{ client.get_full_name }}, ИНН (при наличии)</p>
+            <p><strong>Назначение платежа:</strong> Оплата патента за {{ client.get_full_name }}, период (указать)</p>
+            <p><strong>Сумма:</strong> 8000.00 руб.</p>
+            <hr>
+            <p>Оплата производится в любом отделении Сбербанка или через мобильное приложение по QR-коду.</p>
+            <p>Квитанцию необходимо сохранить и предъявить при проверке.</p>
+            <button onclick="window.print();" class="btn btn-secondary">Распечатать</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

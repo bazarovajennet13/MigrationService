@@ -1,0 +1,38 @@
+{% extends 'client_portal/base_client.html' %}
+
+{% block title %}Новая заявка{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Подача заявления на услугу</h4>
+                </div>
+                <div class="card-body">
+                    {% if client.passport_series and client.passport_number %}
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i>
+                            <strong>Ваши паспортные данные:</strong> серия {{ client.passport_series }}, номер {{ client.passport_number }}.
+                            При создании заявки они будут использованы автоматически.
+                        </div>
+                    {% else %}
+                        <div class="alert alert-warning">
+                            <i class="bi bi-exclamation-triangle"></i>
+                            У вас не заполнены паспортные данные. Пожалуйста, <a href="{% url 'client_portal:edit_profile' %}">заполните их в профиле</a> перед подачей заявки.
+                        </div>
+                    {% endif %}
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <a href="{% url 'client_portal:home' %} class="btn btn-primary">Отправить заявку</button>
+                        <a href="{% url 'client_portal:home' %} class="btn btn-secondary">Отмена</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

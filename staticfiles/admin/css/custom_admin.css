@@ -1,0 +1,66 @@
+/* Общий фон */
+body {
+    background: #f0f2f5 !important;
+}
+
+/* Шапка */
+#header {
+    background: linear-gradient(135deg, #1e3c72, #2a5298) !important;
+    border-bottom: 3px solid #f1c40f;
+    color: white;
+}
+
+#branding h1 {
+    color: white;
+}
+
+/* Боковая панель (если есть) */
+.module caption, .module h2 {
+    background: #2a5298 !important;
+    color: white !important;
+}
+
+/* Таблицы */
+.results {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+th {
+    background: #e9ecef !important;
+}
+
+/* Кнопки */
+.button, input[type="submit"], .submit-row input {
+    background: #27ae60 !important;
+    border-radius: 30px !important;
+    padding: 6px 18px !important;
+    border: none;
+    transition: 0.2s;
+}
+
+.button:hover, input[type="submit"]:hover {
+    background: #219a52 !important;
+    transform: scale(1.02);
+}
+
+/* Формы */
+input, select, textarea {
+    border-radius: 8px !important;
+    border: 1px solid #ced4da !important;
+    padding: 6px 12px !important;
+}
+
+/* Блоки фильтров */
+#changelist-filter {
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+/* Сообщения */
+.messagelist li {
+    border-radius: 30px !important;
+    padding: 8px 18px !important;
+}

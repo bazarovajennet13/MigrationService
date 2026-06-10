@@ -1,0 +1,114 @@
+{% extends 'client_portal/base_client.html' %}
+
+{% block title %}Личный кабинет{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="mb-4">Здравствуйте, {{ client.get_full_name|default:client.user.username }}!</h1>
+    
+    <div class="row">
+        <!-- Карточка "Личные данные" -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-primary text-white">Личные данные</div>
+                <div class="card-body">
+                    <p><strong>Имя:</strong> {{ client.first_name|default:"не указано" }}</p>
+                    <p><strong>Фамилия:</strong> {{ client.last_name|default:"не указано" }}</p>
+                    <p><strong>Телефон:</strong> {{ client.phone|default:"не указан" }}</p>
+                    <p><strong>Email:</strong> {{ client.email|default:"не указан" }}</p>
+                    <p><strong>Дата рождения:</strong> {{ client.date_of_birth|date:"d.m.Y"|default:"не указана" }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Карточка "Паспортные данные" -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-primary text-white">Паспортные данные</div>
+                <div class="card-body">
+                    <p><strong>Серия:</strong> {{ client.passport_series|default:"не указана" }}</p>
+                    <p><strong>Номер:</strong> {{ client.passport_number|default:"не указан" }}</p>
+                    <p><strong>Кем выдан:</strong> {{ client.passport_issued_by|default:"не указано" }}</p>
+                    <p><strong>Дата выдачи:</strong> {{ client.passport_issued_date|date:"d.m.Y"|default:"не указана" }}</p>
+                    <p><strong>Страна паспорта:</strong> {{ client.country_of_citizenship|default:"не указана" }}</p>
+                    
+                </div>
+            </div>
+        </div>
+        
+        <!-- Карточка "Адрес и гражданство" -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-primary text-white">Адрес и гражданство</div>
+                <div class="card-body">
+                    <p><strong>Гражданство:</strong> {{ client.country_of_citizenship|default:"не указано" }}</p>
+                    <p><strong>Адрес:</strong> {{ client.address|default:"не указан" }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Карточка "Документы" -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-primary text-white">Документы</div>
+                <div class="card-body">
+                    <p><strong>Копия паспорта:</strong> 
+                        {% if has_passport_copy %}
+                            <a href="{{ client.passport_copy.url }}" target="_blank">Скачать</a>
+                        {% else %}
+                            не загружена
+                        {% endif %}
+                    </p>
+                    <a href="{% url 'client_portal:upload_passport_copy' %}" class="btn btn-outline-primary btn-sm">Загрузить копию</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Карточка "Мои заявки" -->
+        <div class="col-12 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <span>Мои заявки</span>
+                    <a href="{% url 'client_portal:my_applications' %}" class="btn btn-sm btn-light">Все заявки</a>
+                </div>
+                <div class="card-body">
+                    {% if recent_applications %}
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr><th>ID</th><th>Услуга</th><th>Статус</th><th>Дата</th></tr>
+                                </thead>
+                                <tbody>
+                                    {% for app in recent_applications %}
+                                    <tr>
+                                        <td>{{ app.id }}</td>
+                                        <td>{{ app.get_service_type_display }}</td>
+                                        <td>{{ app.get_status_display }}</td>
+                                        <td>{{ app.created_at|date:"d.m.Y" }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        <a href="{% url 'client_portal:create_application' %}" class="btn btn-success btn-sm">+ Новая заявка</a>
+                    {% else %}
+                        <p>У вас пока нет заявок. <a href="{% url 'client_portal:create_application' %}">Создать</a></p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Карточка "Настройки" -->
+        <div class="col-12 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">Настройки</div>
+                <div class="card-body">
+                    <a href="{% url 'client_portal:edit_profile' %}" class="btn btn-primary">Редактировать профиль</a>
+                    <a href="{% url 'client_portal:password_change' %}" class="btn btn-outline-secondary btn-sm me-2">Сменить пароль</a>
+                    <a href="{% url 'client_portal:logout' %}">Выйти</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

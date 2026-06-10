@@ -1,0 +1,19 @@
+{% extends 'client_portal/base_client.html' %}
+{% block title %}Узнать свой ИНН{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">Узнать свой ИНН</div>
+                <div class="card-body">
+                    <p>Получить ИНН можно на официальном сайте ФНС:</p>
+                    <a href="https://service.nalog.ru/inn.do" target="_blank" class="btn btn-outline-primary">Перейти на сайт ФНС</a>
+                    <hr>
+                    <p>Также вы можете заказать свидетельство ИНН через Госуслуги или обратиться в ближайшую ИФНС.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

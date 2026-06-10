@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>{% block title %}Миграционный центр • Личный кабинет{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'client_portal/css/style.css' %}">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="top-bar text-white d-none d-md-flex justify-content-between align-items-center px-4 py-2">
+        <div class="top-bar-left d-flex align-items-center gap-3">
+            <div class="gov-mark rounded-circle d-flex align-items-center justify-content-center">
+                <i class="bi bi-shield-lock-fill fs-4"></i>
+            </div>
+            <div>
+                <div class="small text-uppercase letter-spacing">Государственная услуга</div>
+                <div class="fw-semibold">Миграционный центр</div>
+            </div>
+        </div>
+        <div class="top-bar-right text-end">
+            <div class="small text-muted">Работаем ежедневно</div>
+            <div class="fw-semibold">8:00–20:00</div>
+        </div>
+    </div>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm border-top border-bottom">
+        <div class="container-fluid px-3 px-md-4 py-2">
+            <button class="navbar-toggler border-0 me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#mainMenu" aria-controls="mainMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'client_portal:home' %}">
+                <span class="brand-badge rounded-3">МЦ</span>
+                <div>
+                    <div class="h6 mb-0">Миграционный центр</div>
+                    <div class="small text-muted">Электронные услуги гражданам</div>
+                </div>
+            </a>
+            <div class="d-flex align-items-center ms-auto gap-3">
+                <a href="{% url 'client_portal:my_applications' %}" class="text-decoration-none text-secondary nav-link-sm">Мои заявки</a>
+                <a href="{% url 'client_portal:profile_main' %}" class="text-decoration-none text-secondary nav-link-sm">Профиль</a>
+                <a href="{% url 'client_portal:logout' %}" class="btn btn-outline-secondary btn-sm rounded-pill">Выйти</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- Выезжающее меню (Offcanvas) -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="mainMenu" aria-labelledby="mainMenuLabel">
+    <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title" id="mainMenuLabel">Меню</h5>
+        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Закрыть"></button>
+    </div>
+    <div class="offcanvas-body">
+        <ul class="list-unstyled menu-list">
+            <li><a href="{% url 'client_portal:home' %}" class="d-block">Главная</a></li>
+            <li class="menu-group-title">Услуги</li>
+            <li><a href="{% url 'client_portal:service_detail' 'rvp' %}" class="d-block">РВП</a></li>
+            <li><a href="{% url 'client_portal:service_detail' 'vnzh' %}" class="d-block">ВНЖ</a></li>
+            <li><a href="{% url 'client_portal:service_detail' 'patent' %}" class="d-block">Патент</a></li>
+            <li><a href="{% url 'client_portal:service_detail' 'citizenship' %}" class="d-block">Гражданство РФ</a></li>
+            <li><a href="{% url 'client_portal:service_detail' 'visa' %}" class="d-block">Виза</a></li>
+            <li><a href="{% url 'client_portal:service_detail' 'work_permit' %}" class="d-block">Разрешение на работу</a></li>
+            <li><a href="{% url 'client_portal:service_detail' 'consultation' %}" class="d-block">Консультация</a></li>
+            <li class="menu-group-title mt-3">Личное</li>
+            <li><a href="{% url 'client_portal:my_applications' %}" class="d-block">Мои заявки</a></li>
+            <li><a href="{% url 'client_portal:profile_main' %}" class="d-block">Профиль</a></li>
+            <li><a href="{% url 'client_portal:logout' %}" class="d-block text-danger">Выйти</a></li>
+        </ul>
+    </div>
+</div>
+
+<main class="main-content pt-5">
+    <div class="container px-3 px-md-4">
+        {% block content %}
+        {% endblock %}
+    </div>
+</main>
+
+<footer class="footer mt-5 py-4">
+    <div class="container px-3 px-md-4 d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+        <div class="text-muted small">© 2025 Миграционный центр</div>
+        <div class="text-muted small">Все права защищены</div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

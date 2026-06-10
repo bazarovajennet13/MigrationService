@@ -1,0 +1,73 @@
+{% extends 'client_portal/auth_base.html' %}
+
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+<div class="register-header text-center mb-4">
+    <i class="bi bi-person-plus-fill" style="font-size: 48px; color: #667eea;"></i>
+    <h2 class="mt-2">Создание аккаунта</h2>
+    <p class="text-muted">Заполните данные для регистрации</p>
+</div>
+
+<form method="post" novalidate>
+    {% csrf_token %}
+    
+    <div class="mb-3">
+        <label for="id_first_name" class="form-label">Имя</label>
+        <input type="text" name="first_name" id="id_first_name" class="form-control" 
+               value="{{ form.first_name.value|default:'' }}" required>
+        {% if form.first_name.errors %}
+            <div class="text-danger small mt-1">{{ form.first_name.errors.0 }}</div>
+        {% endif %}
+    </div>
+
+    <div class="mb-3">
+        <label for="id_last_name" class="form-label">Фамилия</label>
+        <input type="text" name="last_name" id="id_last_name" class="form-control" 
+               value="{{ form.last_name.value|default:'' }}" required>
+        {% if form.last_name.errors %}
+            <div class="text-danger small mt-1">{{ form.last_name.errors.0 }}</div>
+        {% endif %}
+    </div>
+
+    <div class="mb-3">
+        <label for="id_phone" class="form-label">Телефон</label>
+        <input type="tel" name="phone" id="id_phone" class="form-control" 
+               placeholder="+7XXXXXXXXXX" value="{{ form.phone.value|default:'' }}" required>
+        <div class="form-text text-muted small">Формат: +7 и 10 цифр</div>
+        {% if form.phone.errors %}
+            <div class="text-danger small mt-1">{{ form.phone.errors.0 }}</div>
+        {% endif %}
+    </div>
+
+    <div class="mb-3">
+        <label for="id_email" class="form-label">Email (необязательно)</label>
+        <input type="email" name="email" id="id_email" class="form-control" 
+               value="{{ form.email.value|default:'' }}">
+    </div>
+
+    <div class="mb-3">
+        <label for="id_password1" class="form-label">Пароль</label>
+        <input type="password" name="password1" id="id_password1" class="form-control" required>
+        {% if form.password1.errors %}
+            <div class="text-danger small mt-1">{{ form.password1.errors.0 }}</div>
+        {% endif %}
+    </div>
+
+    <div class="mb-3">
+        <label for="id_password2" class="form-label">Подтверждение пароля</label>
+        <input type="password" name="password2" id="id_password2" class="form-control" required>
+        {% if form.password2.errors %}
+            <div class="text-danger small mt-1">{{ form.password2.errors.0 }}</div>
+        {% endif %}
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100 py-2 rounded-pill" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
+        <i class="bi bi-check-circle"></i> Зарегистрироваться
+    </button>
+</form>
+
+<div class="text-center mt-4">
+    <p>Уже есть аккаунт? <a href="{% url 'client_portal:login' %}" class="text-decoration-none">Войти</a></p>
+</div>
+{% endblock %}
